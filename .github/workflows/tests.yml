@@ -51,7 +51,7 @@ jobs:
           - formula: slipper
             check: slipper --version
           - formula: object-healer
-            check: object-healer --version
+            check: object-healer --version && fettle --version
           - formula: marquetry
             check: marquetry --version
     steps:

@@ -1,23 +1,68 @@
 # euda1mon1a/tap
 
-Homebrew formulae.
+Install one tool by its full name. Each command below installs one formula.
 
-```console
-brew install euda1mon1a/tap/photogrep
-brew install euda1mon1a/tap/cac-sign
-brew install euda1mon1a/tap/slipper
+```sh
 brew install euda1mon1a/tap/object-healer
 brew install euda1mon1a/tap/marquetry
+brew install euda1mon1a/tap/slipper
+brew install euda1mon1a/tap/photogrep
+brew install euda1mon1a/tap/cac-sign
 ```
 
-| Formula | What it does |
-|---|---|
-| [photogrep](https://github.com/Euda1mon1a/photogrep) | Search Apple Photos by what is in the picture, and find which photo an image came from. |
-| [cac-sign](https://github.com/Euda1mon1a/cac-sign) | Fill, CAC-sign and verify PDFs on a Mac, with Finder Quick Actions. Apple silicon; run `cac-sign --setup` after installing. |
-| [slipper](https://github.com/Euda1mon1a/slipper) | Turn a local web app into a Mac app you keep in the Dock: opening it starts the server in Terminal and opens the browser. |
-| [object-healer](https://github.com/Euda1mon1a/object-healer) | Repair meshes for 3D printing in headless Blender: merge duplicate vertices, fix normals, fill holes. Needs Blender (`brew install --cask blender`). |
-| [marquetry](https://github.com/Euda1mon1a/marquetry) | Turn a flat logo into one-path-per-colour SVGs for multi-colour 3D printing (coasters, signs, keychains). On PyPI as marquetry-svg. |
+| Tool | What it does | Python package |
+| --- | --- | --- |
+| [Fettle](https://github.com/Euda1mon1a/object-healer) | Inspect a mesh, repair a copy in Blender and check Bambu 3MF plates. Both `fettle` and `object-healer` open the workbench. | [object-healer](https://pypi.org/project/object-healer/) |
+| [Marquetry](https://github.com/Euda1mon1a/marquetry) | Trace a flat logo into one SVG path per colour for a multicolour print. | [marquetry-svg](https://pypi.org/project/marquetry-svg/) |
+| [Slipper](https://github.com/Euda1mon1a/slipper) | Turn a local web app into a Dock app that starts its server in Terminal and opens the browser. | Shell tool distributed through [GitHub Releases](https://github.com/Euda1mon1a/slipper/releases) |
+| [photogrep](https://github.com/Euda1mon1a/photogrep) | Search Apple Photos by image content and identify the source of a photo. | [photogrep](https://pypi.org/project/photogrep/) |
+| [cac-sign](https://github.com/Euda1mon1a/cac-sign) | Convert Word forms, detect printed fields, fill forms and CAC-sign locally. Run `cac-sign --setup` for Finder integration. DOCX intake requires LibreOffice. | [cac-sign](https://pypi.org/project/cac-sign/) |
 
-Homebrew asks you to trust formulae from taps outside its own; installing by the full name above trusts just that formula.
+Fettle, Marquetry and cac-sign use Apple silicon wheels. Marquetry and Slipper
+require at least macOS Monterey. Homebrew and individual dependencies may
+require newer systems.
 
-A weekly workflow checks PyPI for new photogrep releases, builds and tests the update on macOS, and opens a pull request. The cac-sign, object-healer and marquetry formulae are generated from each project's lock file at each release with `.github/scripts/wheel_formula.py <formula> <checkout at the tag> <version> Formula/<formula>.rb`.
+## Fettle
+
+You can also install the same formula with `brew install euda1mon1a/tap/fettle`.
+The formula includes the manifold repair tools. Mesh repair needs Blender 4 or
+later. Slicing requires a compatible installation of Bambu Studio.
+
+```sh
+fettle --version
+fettle tool inspect part.stl
+```
+
+For scan cleanup, use the optional Python extras instead of installing two
+sets of launchers. The PyPI project named `fettle` is unrelated.
+
+```sh
+uvx --from 'object-healer[scan,manifold]' fettle --version
+```
+
+When a command reports an older version, run `type -a fettle` to see which
+launcher your shell found. To check Homebrew directly, run
+`"$(brew --prefix euda1mon1a/tap/object-healer)/bin/fettle" --version`.
+
+## Updating a release
+
+Run `brew update` and then `brew upgrade euda1mon1a/tap/object-healer`, replacing
+`object-healer` with the formula you installed.
+
+For maintainers, run `python3 .github/scripts/check_releases.py` to compare the
+tap with GitHub Releases and PyPI and check the downloaded file hashes. A
+weekly workflow also checks photogrep and opens a pull request for new versions.
+
+Generate the wheel-based formulae from a clean checkout of the matching
+release tag. Use Python 3.11 or newer with `packaging` and `uv` installed.
+
+```sh
+python3 .github/scripts/wheel_formula.py object-healer ../object-healer 0.2.0 Formula/object-healer.rb
+python3 .github/scripts/wheel_formula.py marquetry ../marquetry 0.1.0 Formula/marquetry.rb
+CAC_SIGN_WHEEL_SOURCE=github python3 .github/scripts/cac_sign_formula.py ../cac-sign 0.2.0 Formula/cac-sign.rb
+```
+
+The generator reads the dependency versions and file hashes from `uv.lock`.
+The main wheel comes from PyPI by default. The cac-sign example uses the wheel
+attached to its GitHub release. Before merging, build, test and audit each
+changed formula. Check a fresh user installation after the merge.

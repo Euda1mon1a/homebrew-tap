@@ -10,7 +10,7 @@ class Marquetry < Formula
   depends_on arch: :arm64
   depends_on "maturin" => :build
   depends_on "rust" => :build
-  depends_on :macos
+  depends_on macos: :monterey
   depends_on "python@3.14"
 
   # The exact wheels in marquetry's uv.lock for Python 3.14 on Apple silicon. Several are

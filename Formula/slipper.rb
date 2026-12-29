@@ -15,12 +15,7 @@ class Slipper < Formula
   test do
     assert_match "slipper #{version}", shell_output("#{bin}/slipper --version")
 
-    # 64x64 PNG for the icon
-    (testpath/"icon.png").binwrite(
-      "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAT0lEQVR42u3PQQkAAAgEsEtiTiMaywi+hcEKLNXzWgQEBAQEBAQE" \
-      "BAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQELgt9cOE8/JmApAAAAABJRU5ErkJggg==".unpack1("m"),
-    )
-    system bin/"slipper", "--name", "Test & <App>", "--icon", testpath/"icon.png",
+    system bin/"slipper", "--name", "Test & <App>", "--icon", test_fixtures("test.png"),
            "--port", "8765", "--start-cmd", "true", "--output", testpath/"Test.app"
     contents = testpath/"Test.app/Contents"
     system "plutil", "-lint", contents/"Info.plist"
@@ -35,6 +30,7 @@ class Slipper < Formula
     assert_match "APP_START_CMD='true'", (contents/"Resources/slipper.conf").read
 
     # The app's executable hands Terminal a one-time shim; a stand-in `open` records it.
+    (testpath/"stub").mkpath
     (testpath/"stub/open").write <<~SH
       #!/bin/bash
       printf '%s\\n' "$@" > "#{testpath}/open.log"
