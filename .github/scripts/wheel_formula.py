@@ -3,7 +3,7 @@
 Usage: python3 .github/scripts/wheel_formula.py <formula> <project checkout at the release tag> <version> \
            Formula/<formula>.rb [python minor, default 3.14]
 Needs uv and the `packaging` module. Run it for each release of that project; it is not in the weekly bump.
-The resource set is `uv export --frozen` filtered by markers for CPython on macOS arm64; each
+The resource set is `uv export --locked` filtered by markers for CPython on macOS arm64; each
 resource is the lock's wheel for that Python (cpXY, then abi3, then pure), with the lock's sha256.
 The project's wheel comes from PyPI. CAC_SIGN_WHEEL_SOURCE=github selects the
 matching public release asset for cac-sign. Resource checksums always come from uv.lock.
@@ -39,10 +39,11 @@ FORMULAS = {
 """,
         "test": """\
   test do
+    assert_equal "cac-sign #{version}", shell_output("#{bin}/cac-sign --version").strip
     assert_match "usage: cac-sign", shell_output("#{bin}/cac-sign --help")
     assert_match "No signatures recorded yet", shell_output("#{bin}/cac-sign --history")
     system libexec/"bin/python", "-c",
-           "import cac_sign_app as a; a._modules(); import cac_sign_editor, cac_sign_finder, pdf_readers, document_inputs, field_detection, Quartz, Security"
+           "import cac_sign_app as a; a._modules(); import cac_sign_editor, cac_sign_finder, pdf_readers, document_inputs, field_detection, wet_to_cac, Quartz, Security"
   end
 """,
     },

@@ -3,8 +3,8 @@ class ObjectHealer < Formula
 
   desc "Inspect 3D prints, repair meshes in Blender and check Bambu plates with Fettle"
   homepage "https://github.com/Euda1mon1a/object-healer"
-  url "https://files.pythonhosted.org/packages/57/30/6874f9eaa8b76ddedc7c428a8914883e22e3e7751e59de3d1bb0a5aad164/object_healer-0.2.0-py3-none-any.whl"
-  sha256 "90d5dfcc878b00c4b72bd41d34080e9f1806b79dd2c1805cdb4b0bf2c34cbbe7"
+  url "https://files.pythonhosted.org/packages/b7/e0/3c05b828f792754de77e43ffe4fd898ab6cee53590b326d5fdd9af98ec14/object_healer-0.2.1-py3-none-any.whl"
+  sha256 "82519b00d8a14925d43ea1b88e5e6f86e15d1daec8c0a23eede1a621c7a7466c"
   license "GPL-3.0-or-later"
 
   depends_on arch: :arm64

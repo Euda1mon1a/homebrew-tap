@@ -3,8 +3,8 @@ class CacSign < Formula
 
   desc "Convert Word forms, detect fields, fill and CAC-sign PDFs"
   homepage "https://github.com/Euda1mon1a/cac-sign"
-  url "https://github.com/Euda1mon1a/cac-sign/releases/download/v0.2.0/cac_sign-0.2.0-py3-none-any.whl"
-  sha256 "924d66fc236e191d1b4584e27f100f8cac7d3cbcdbc18778cd3f5728107160b8"
+  url "https://github.com/Euda1mon1a/cac-sign/releases/download/v0.3.0/cac_sign-0.3.0-py3-none-any.whl"
+  sha256 "38a0797d6aa9630709e6a11d4792e4a220dd0faf2e25f282c2709cb70ca73d37"
   license "MIT"
 
   depends_on arch: :arm64
@@ -160,9 +160,10 @@ class CacSign < Formula
   end
 
   test do
+    assert_equal "cac-sign #{version}", shell_output("#{bin}/cac-sign --version").strip
     assert_match "usage: cac-sign", shell_output("#{bin}/cac-sign --help")
     assert_match "No signatures recorded yet", shell_output("#{bin}/cac-sign --history")
     system libexec/"bin/python", "-c",
-           "import cac_sign_app as a; a._modules(); import cac_sign_editor, cac_sign_finder, pdf_readers, document_inputs, field_detection, Quartz, Security"
+           "import cac_sign_app as a; a._modules(); import cac_sign_editor, cac_sign_finder, pdf_readers, document_inputs, field_detection, wet_to_cac, Quartz, Security"
   end
 end

@@ -49,6 +49,9 @@ launcher your shell found. To check Homebrew directly, run
 Run `brew update` and then `brew upgrade euda1mon1a/tap/object-healer`, replacing
 `object-healer` with the formula you installed.
 
+Run `cac-sign --version` after upgrading cac-sign. Use `cac-sign --setup` to
+refresh its Finder actions if you use them.
+
 For maintainers, run `python3 .github/scripts/check_releases.py` to compare the
 tap with GitHub Releases and PyPI and check the downloaded file hashes. A
 weekly workflow also checks photogrep and opens a pull request for new versions.
@@ -57,9 +60,9 @@ Generate the wheel-based formulae from a clean checkout of the matching
 release tag. Use Python 3.11 or newer with `packaging` and `uv` installed.
 
 ```sh
-python3 .github/scripts/wheel_formula.py object-healer ../object-healer 0.2.0 Formula/object-healer.rb
+python3 .github/scripts/wheel_formula.py object-healer ../object-healer 0.2.1 Formula/object-healer.rb
 python3 .github/scripts/wheel_formula.py marquetry ../marquetry 0.1.0 Formula/marquetry.rb
-CAC_SIGN_WHEEL_SOURCE=github python3 .github/scripts/cac_sign_formula.py ../cac-sign 0.2.0 Formula/cac-sign.rb
+CAC_SIGN_WHEEL_SOURCE=github python3 .github/scripts/cac_sign_formula.py ../cac-sign 0.3.0 Formula/cac-sign.rb
 ```
 
 The generator reads the dependency versions and file hashes from `uv.lock`.
