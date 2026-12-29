@@ -3,8 +3,8 @@ class Marquetry < Formula
 
   desc "Turn a flat logo into one-path-per-colour SVGs for multi-colour 3D printing"
   homepage "https://github.com/Euda1mon1a/marquetry"
-  url "https://files.pythonhosted.org/packages/fc/ea/14ba8d83f751fd769f0ac66ffe6d8b7376304797acecca6d3048c44f5511/marquetry_svg-0.1.0-py3-none-any.whl"
-  sha256 "8a1929893d402696bfff6267caaeda78c18bbfed61932a645457426897991e3f"
+  url "https://files.pythonhosted.org/packages/02/07/647e037b49922bfd635666bbcc6a3decb680fe286b714d1a0a92b59b5253/marquetry_svg-0.1.1-py3-none-any.whl"
+  sha256 "99682009b09c50a475dd3cb04190942b783e762e850b4c777c5bc5a1a4a94009"
   license "GPL-3.0-or-later"
 
   depends_on arch: :arm64

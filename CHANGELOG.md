@@ -6,7 +6,7 @@
 
 - Add Fettle 0.2.1 as `object-healer` with a `fettle` alias, two commands,
   a real mesh inspection check and the manifold extra.
-- Add Marquetry 0.1.0 and Slipper 0.1.0. Test a colour trace and a generated
+- Add Marquetry 0.1.1 and Slipper 0.1.0. Test a colour trace and a generated
   Dock app without launching a live server.
 - Upgrade cac-sign to 0.3.0 and check the installed version and form modules.
 - Share the wheel generator with cac-sign. Check the source version and lock

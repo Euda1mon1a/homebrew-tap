@@ -61,7 +61,7 @@ release tag. Use Python 3.11 or newer with `packaging` and `uv` installed.
 
 ```sh
 python3 .github/scripts/wheel_formula.py object-healer ../object-healer 0.2.1 Formula/object-healer.rb
-python3 .github/scripts/wheel_formula.py marquetry ../marquetry 0.1.0 Formula/marquetry.rb
+python3 .github/scripts/wheel_formula.py marquetry ../marquetry 0.1.1 Formula/marquetry.rb
 CAC_SIGN_WHEEL_SOURCE=github python3 .github/scripts/cac_sign_formula.py ../cac-sign 0.3.0 Formula/cac-sign.rb
 ```
 
